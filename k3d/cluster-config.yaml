@@ -1,0 +1,22 @@
+apiVersion: k3d.io/v1alpha5
+kind: Simple
+metadata:
+  name: openfaas
+
+servers: 1
+agents: 1
+
+# Routes the OpenFaaS gateway's NodePort (31112, set in k8s/openfaas/openfaas.yaml)
+# through k3d's load balancer so it's reachable at http://localhost:8080 on the host.
+ports:
+  - port: 8080:31112
+    nodeFilters:
+      - loadbalancer
+
+options:
+  k3d:
+    wait: true
+    timeout: "120s"
+  kubeconfig:
+    updateDefaultKubeconfig: true
+    switchCurrentContext: true
